@@ -2,10 +2,10 @@ import mongoose from "mongoose";
 
 const recordSchema=new mongoose.Schema(
     {
-        fileUploadId:{type:mongoose.Schema.Types.ObjectId,ref:"uploadJob",required:true},
+        uploadId:{type:mongoose.Schema.Types.ObjectId,ref:"uploadJob",required:true},
         transactionId:String,
         amount:Number,
-        referenceId:String,
+        referenceNo:String,
         date:date,
     },
     {timeStamps:true}
