@@ -1,9 +1,9 @@
 import AuditLog from "../models/audit.js";
 import Reconciliations from "../models/reconciliation.js";
-import Records from "../models/record";
+import Records from "../models/record.js";
 import { reconciliation } from "../services/reconciliation.ser.js";
 
-export const getReconciliationRes=async(req,res)=>{
+export const getReconciliationRec=async(req,res)=>{
     try{
         const {jobId,status}=req.query;
 

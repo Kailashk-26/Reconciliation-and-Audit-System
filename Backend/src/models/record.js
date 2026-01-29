@@ -11,6 +11,10 @@ const recordSchema=new mongoose.Schema(
     {timeStamps:true}
 )
 
+recordSchema.index({transactionId:1});
+recordSchema.index({referenceNo:1});
+recordSchema.index({uploadJobId:1});
+
 const Records=mongoose.model("record",recordSchema);
 
 export default Records;

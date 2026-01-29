@@ -10,6 +10,11 @@ const auditSchema=new mongoose.Schema(
     },{timeStamps:true}
 )
 
+// auditSchema.pre("updateOne", () => {
+//   throw new Error("Audit logs are immutable");
+// });
+
+
 const AuditLog=mongoose.model("auditLog",auditSchema);
 
 export default AuditLog;
