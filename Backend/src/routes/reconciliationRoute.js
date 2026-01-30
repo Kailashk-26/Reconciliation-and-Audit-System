@@ -4,7 +4,7 @@ import { getReconciliationRec, updateRecord } from "../controllers/reconciliatio
 
 const reconciliationRoute = express.Router();
 
-reconciliationRoute.get("/", protect, getReconciliationRec);
-reconciliationRoute.put("/:recordId", protect, updateRecord);
+reconciliationRoute.get("/",protect,authorize("admin","analyst"), getReconciliationRec);
+reconciliationRoute.put("/:recordId",protect,authorize("admin","analyst"),  updateRecord);
 
 export default reconciliationRoute;

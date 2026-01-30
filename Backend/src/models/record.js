@@ -6,7 +6,7 @@ const recordSchema=new mongoose.Schema(
         transactionId:String,
         amount:Number,
         referenceNo:String,
-        date:date,
+        date:Date,
     },
     {timeStamps:true}
 )

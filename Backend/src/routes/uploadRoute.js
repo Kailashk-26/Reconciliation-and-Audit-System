@@ -5,6 +5,6 @@ import { uploadFile } from "../controllers/uploadController.js";
 
 const uploadRoute=express.Router();
 
-uploadRoute.post("/", protect, upload.single("file"), uploadFile);
+uploadRoute.post("/", protect,authorize("admin","analyst"),upload.single("file"), uploadFile);
 
 export default uploadRoute;
