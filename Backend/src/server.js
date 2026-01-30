@@ -21,7 +21,7 @@ app.use(cors({origin:"http://localhost:3000",credentials:true}))
 app.listen(PORT,()=>console.log(`Server is running on ${PORT}`))
 
 
-app.use("/api/auth", userRoute);
+app.use("/api/user", userRoute);
 app.use("/api/upload", uploadRoute);
 app.use("/api/reconciliation", reconciliationRoute);
 app.use("/api/audit", auditRoute);
