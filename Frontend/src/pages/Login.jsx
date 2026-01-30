@@ -1,10 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {Lock, Mail, User, UserCog} from 'lucide-react'
+import toast from 'react-hot-toast'
+import api from '../api/axios'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
-  const [state, setState] = React.useState("login")
+  const [state, setState] = useState("login")
+  const navigate=useNavigate();
 
-    const [formData, setFormData] = React.useState({
+    const [formData, setFormData] = useState({
         name: '',
         email: '',
         password: '',
@@ -16,8 +20,23 @@ const Login = () => {
         setFormData(prev => ({ ...prev, [name]: value }))
     }
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
+    const handleSubmit = async(e) => {
+      try{
+          e.preventDefault()
+          const response = state === "login" ? await api.post('/api/user/login',formData)
+          : await api.post('/api/user/register',formData);
+          const {data}=response;
+
+          toast.success(data.message)
+
+          if (data.token) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+          }
+          navigate('/dashboard')
+        }catch(err){
+          toast.error(err.response?.data?.message || "Register failed")
+        }
 
     }
 
@@ -63,16 +82,11 @@ const Login = () => {
                     {state === "login" ? "Login" : "Sign up"}
                 </button>
 
-                <p onClick={() => setState(prev => prev === "login" ? "register" : "login")} className="text-gray-400 text-sm mt-3 mb-11 cursor-pointer" >
+                <p onClick={() => setState(prev => prev === "login" ? "register" : "login")} className="text-gray-600 text-sm mt-3 mb-11 cursor-pointer" >
                     {state === "login" ? "Don't have an account?" : "Already have an account?"}
-                    <span className="text-blue-400 hover:underline ml-1">click here</span>
+                    <span className="text-blue-600 hover:underline ml-1">click here</span>
                 </p>
             </form>
-            {/* Soft Backdrop*/}
-            <div className='fixed inset-0 -z-1 pointer-events-none'>
-                <div className='absolute left-1/2 top-20 -translate-x-1/2 w-245 h-115 bg-linear-to-tr from-indigo-800/35 to-transparent rounded-full blur-3xl' />
-                <div className='absolute right-12 bottom-10 w-105 h-55 bg-linear-to-bl from-indigo-700/35 to-transparent rounded-full blur-2xl' />
-            </div>
           </div>
         </>
     )
