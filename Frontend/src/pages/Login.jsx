@@ -35,7 +35,7 @@ const Login = () => {
           }
           navigate('/dashboard')
         }catch(err){
-          toast.error(err.response?.data?.message || "Register failed")
+          toast.error(err.response?.data?.message || "Register/Login failed")
         }
 
     }
