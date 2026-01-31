@@ -5,15 +5,12 @@ import { reconciliation } from "../services/reconciliation.ser.js";
 
 export const getReconciliationRec=async(req,res)=>{
     try{
-        const {jobId,status}=req.query;
+        const {jobId}=req.query;
 
         if (!jobId){
             return res.status(400).json({message:"Job ID is required"})
         }
         let filter={};
-        if (status){
-            filter.status=status;
-        }
         const results = await Reconciliations.find(filter).populate({
             path: "recordId",
             match: { uploadId: jobId },

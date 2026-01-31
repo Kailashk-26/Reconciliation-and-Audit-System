@@ -15,7 +15,7 @@ function App() {
         <Route path='/' element={<Login/>}/>
         <Route element={<ProtectedRoute roles={['admin', 'analyst']}/>}>
           <Route path='/upload' element={<Upload/>}/>
-          <Route path='/reconiliation' element={<Reconciliation/>}/>
+          <Route path='/reconciliation' element={<Reconciliation/>}/>
         </Route>
         <Route element={<ProtectedRoute roles={['admin', 'viewer','analyst']}/>}>
           <Route path='/dashboard' element={<Dashboard/>}/>
