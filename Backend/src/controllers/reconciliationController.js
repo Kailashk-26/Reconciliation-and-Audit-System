@@ -16,10 +16,9 @@ export const getReconciliationRec=async(req,res)=>{
         }
         const results = await Reconciliations.find(filter).populate({
             path: "recordId",
-            match: { uploadJobId: jobId },
+            match: { uploadId: jobId },
         });
         const cleaned = results.filter((r) => r.recordId);
-
         res.status(200).json(cleaned);
     }catch(err){
         res.status(500).json({message:err.message||"Error in Fetching results"})
@@ -54,10 +53,10 @@ export const updateRecord = async (req, res) => {
       source:"manual",
     });
 
-    reconciliation(record.uploadId);
+    await reconciliation(record.uploadId);
 
     res.json({message:"Record updated"});
   }catch(err) {
-    res.status(500).json({message:err.message});
+    res.status(500).json({message:"waste"||err.message});
   }
 };

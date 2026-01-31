@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 const auditSchema=new mongoose.Schema(
     {
         recordId:{type:mongoose.Schema.Types.ObjectId,ref:"record",required:true},
-        oldValue:Number,
-        newValue:Number,
+        oldValue:Object,
+        newValue:Object,
         user:String,
         source:String,
-    },{timeStamps:true}
+    },{timestamps:true}
 )
 
 // auditSchema.pre("updateOne", () => {

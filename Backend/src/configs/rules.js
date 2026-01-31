@@ -1,7 +1,7 @@
 export default {
   exact: ["transactionId","amount"],
   partial: {
-    field:"referenceNo",
+    field:"referenceNumber",
     variancePercent: 2,
   },
 };

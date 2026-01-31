@@ -6,7 +6,7 @@ const uploadSchema=new mongoose.Schema(
         fileHash:String,
         records:Number,
     },
-    {timeStamps:true}
+    {timestamps:true}
 )
 
 const UploadJobs=mongoose.model("uploadJob",uploadSchema);

@@ -3,38 +3,44 @@ import csv from 'csv-parser'
 import UploadJobs from '../models/upload.js';
 import XLSX from 'xlsx'
 import Records from '../models/record.js';
+import {reconciliation} from './reconciliation.ser.js'
 
-const insertRow=async(rows,jobId)=>{
+const insertRow=async(rows,jobId,mapping)=>{
     try{
-        const formattedRows=rows.map(row=>({
-            uploadId:jobId,
-            transactionId:row.transactionId,
-            amount:row.amount,
-            referenceNo:row.referenceNo,
-            date:new Date(row.date),
-        }))
+        const formattedRows=rows.map((row)=>{
+            let rawDate = row[mapping.date];
 
-        await Records.insertMany(formattedRows);
-        await UploadJobs.findByIdAndUpdate(jobId,{status:"Completed",records:formattedRows.length});
+            let parsedDate = rawDate? new Date(rawDate):null;
+            return {
+            uploadId:jobId,
+            transactionId:row[mapping.transactionId],
+            amount:Number(row[mapping.amount]),
+            referenceNumber:row[mapping.referenceNumber],
+            date:parsedDate,
+        }})
+        const cleanRows = formattedRows.filter(r => !isNaN(r.date));
+        await Records.insertMany(cleanRows);
+        await UploadJobs.findByIdAndUpdate(jobId,{status:"Completed",records:cleanRows.length});
+        reconciliation(jobId)
     }catch (err) {
         console.error(err);
         await UploadJobs.findByIdAndUpdate(jobId, { status: "Failed" });
     }
 }
 
-export const fileProcess=async(path,jobId)=>{
+export const fileProcess=async(path,jobId,mapping)=>{
     try{
         setTimeout(async()=>{
             let rows=[];
-            if (fs.endsWith('.csv')){
-                fs.createReadStream(path).pipe(csv()).on('data',(data)=>rows.push(data)).on('end',async()=>await insertRow(rows,jobId))
+            if (path.endsWith('.csv')){
+                fs.createReadStream(path).pipe(csv()).on('data',(data)=>rows.push(data)).on('end',async()=>await insertRow(rows,jobId,mapping))
             }else{
                 const excel=XLSX.readFile(path);
                 const sheet=excel.Sheets[excel.SheetNames[0]];
                 rows=XLSX.utils.sheet_to_json(sheet);
-                await insertRow(rows,jobId);
+                await insertRow(rows,jobId,mapping);
             }
-        })
+        },100)
     }catch(err){
         console.log(err);
         await UploadJobs.findByIdAndUpdate(jobId, { status: "Failed" });
